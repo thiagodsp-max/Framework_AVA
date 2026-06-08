@@ -15,14 +15,7 @@ public class Cadastro {
             String senha,
             String tipo){
 
-        Usuario novoUsuario =
-                new Usuario(
-                        id,
-                        nome,
-                        email,
-                        senha,
-                        tipo
-                );
+        Usuario novoUsuario = new Usuario(id, nome, email, senha, tipo);
 
         // salvar usando o serviço
 

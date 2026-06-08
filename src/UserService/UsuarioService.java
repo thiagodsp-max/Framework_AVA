@@ -2,8 +2,7 @@ package UserService;
 
 import java.util.List;
 
-public class UsuarioService
-        implements IUsuario {
+public class UsuarioService implements IUsuario {
 
     private List<Usuario> usuarios;
 

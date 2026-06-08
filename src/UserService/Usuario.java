@@ -10,13 +10,7 @@ public class Usuario {
     private String senha;
     private String tipo;
 
-    public Usuario(
-            Long id,
-            String nome,
-            String email,
-            String senha,
-            String tipo){
-
+    public Usuario(Long id, String nome, String email, String senha, String tipo){
         this.id = id;
         this.nome = nome;
         this.email = email;

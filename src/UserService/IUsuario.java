@@ -6,8 +6,6 @@ import java.util.List;
 //Contrato de Acesso- Provider dos Microserviços
 
 public interface IUsuario {
-    //Os métodos aqui representam a comunicação entre os módulos, e permite tranferir
-    //os dados para eles, preservando sua independência como Microserviço
 
     Usuario buscarPorId(Long id);
 
