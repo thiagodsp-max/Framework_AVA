@@ -10,4 +10,8 @@ public interface IAvaliacao {
 
     double calcularMedia(Long atividadeId);
 
+    double calcularMediaAluno(Long usuarioId);
+
+    List<Avaliacao> listarAvaliacoesAluno(Long usuarioId);
+
 }

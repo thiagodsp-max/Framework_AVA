@@ -26,7 +26,4 @@ public class TurmaService implements ITurma{
         return null;
     }
 
-    //public void matricular();
-
-    //public void sairturma();
 }

@@ -22,7 +22,7 @@ public class Cadastro {
         return novoUsuario;
     }
 
-    public boolean login(
+    public Usuario login(
             String email,
             String senha){
 
@@ -33,11 +33,11 @@ public class Cadastro {
                     &&
                     usuario.getSenha().equals(senha)){
 
-                return true;
+                return usuario;
             }
         }
 
-        return false;
+        return null;
     }
 
     public void logout(){

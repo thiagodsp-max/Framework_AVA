@@ -1,6 +1,9 @@
 package ClassService;
 
+import MessageService.Mensagem;
+
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 
 public class MatriculaService {
@@ -31,6 +34,25 @@ public class MatriculaService {
         ;
     }
 
-    //public List<Long> listarParticipantes(Long turmaId);
+    public List<Matricula> listarParticipantes(Long turmaId){
+        List<Matricula> Filtro = new ArrayList<>();
+        for (Matricula x : matriculas) {
+            if (x.getTurmaId() != null && x.getTurmaId().equals(turmaId)) {
+                // 4. Se for igual, adiciona na lista de resultados
+                Filtro.add(x);
+            }
+        }
+        return Filtro;
+    }
 
+    public List<Matricula> listarTurmasUsuario(Long usuarioId){
+        List<Matricula> Filtro = new ArrayList<>();
+        for (Matricula x : matriculas) {
+            if (x.getUsuarioId() != null && x.getUsuarioId().equals(usuarioId)) {
+                // 4. Se for igual, adiciona na lista de resultados
+                Filtro.add(x);
+            }
+        }
+        return Filtro;
+    }
 }

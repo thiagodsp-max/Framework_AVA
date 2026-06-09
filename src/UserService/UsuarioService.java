@@ -8,15 +8,11 @@ public class UsuarioService implements IUsuario {
 
     @Override
     public Usuario buscarPorId(Long id){
-
         for(Usuario u : usuarios){
-
             if(u.getId().equals(id)){
                 return u;
             }
-
         }
-
         return null;
     }
 
