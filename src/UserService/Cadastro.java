@@ -17,7 +17,7 @@ public class Cadastro {
 
         Usuario novoUsuario = new Usuario(id, nome, email, senha, tipo);
 
-        // salvar usando o serviço
+        usuarioService.salvarUsuario(novoUsuario);
 
         return novoUsuario;
     }

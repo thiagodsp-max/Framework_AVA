@@ -12,4 +12,6 @@ public interface IUsuario {
     Usuario buscarPorEmail(String email);
 
     List<Usuario> listarUsuarios();
+
+    void salvarUsuario(Usuario usuario);
 }

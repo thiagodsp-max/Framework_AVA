@@ -6,6 +6,7 @@ import UserService.*;
 
 public class AppTerminal extends Framework {
 
+    private Long id;
     private Scanner scan;
     private Cadastro cadastro;
     private Sessao sessao;
@@ -23,8 +24,9 @@ public class AppTerminal extends Framework {
                 avaliacoes);
 
         this.sessao= new Sessao();
-
+        this.cadastro = new Cadastro(usuarios);
         this.scan = new Scanner(System.in);
+        this.id=1L;
     }
 
     @Override
@@ -71,7 +73,7 @@ public class AppTerminal extends Framework {
                     break;
 
                 case 2:
-                    menuLogin();
+                    menuSignin();
                     break;
 
                 case 3:
@@ -91,6 +93,45 @@ public class AppTerminal extends Framework {
                     break;
             }
         }
+    }
+
+    private void menuSignin(){
+
+        scan.nextLine();
+
+        System.out.print("Nome: ");
+        String name = scan.nextLine();
+
+        System.out.print("Email: ");
+        String email = scan.nextLine();
+
+        System.out.print("Senha: ");
+        String senha = scan.nextLine();
+
+        System.out.print("Aluno ou Professor: ");
+        String tipo = scan.nextLine();
+
+        Usuario usuario =
+                cadastro.cadastrar(id,name,email,senha,tipo);
+
+        if(usuario != null){
+
+            sessao.setUsuario(
+                    usuario.getId());
+
+            System.out.println(
+                    "Cadastro validado!");
+
+            id++;
+
+        }
+        else{
+
+            System.out.println(
+                    "Cadastro invalidado!!");
+
+        }
+
     }
 
     private void menuLogin(){

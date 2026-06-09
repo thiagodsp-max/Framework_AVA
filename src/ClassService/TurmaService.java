@@ -2,6 +2,7 @@ package ClassService;
 
 import UserService.Usuario;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class TurmaService implements ITurma{
@@ -11,6 +12,10 @@ public class TurmaService implements ITurma{
     //precisa registrar Mensagens e os
 
     private List<Turma> salas;
+
+    public TurmaService(){
+        salas=new ArrayList<>();
+    }
 
     public List<Turma> listarTurmas(){
         return salas;
