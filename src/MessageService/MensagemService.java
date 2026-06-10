@@ -11,10 +11,6 @@ public class MensagemService implements IMensagem {
         this.mensagens = new ArrayList<>();
     }
 
-    //public Mensagem escreverMensagem() {
-        //new
-    //}
-
     @Override
     public void Enviar(Mensagem mensagem){
         mensagens.add(mensagem);

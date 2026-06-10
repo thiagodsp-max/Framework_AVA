@@ -1,3 +1,5 @@
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 import ClassService.*;
@@ -14,6 +16,8 @@ public class AppTerminal extends Framework {
     private MatriculaService matriculas;
     private Sessao sessao;
 
+    private Long idMensagem;
+
     public AppTerminal(
             IUsuario usuarios,
             ITurma turmas,
@@ -28,6 +32,7 @@ public class AppTerminal extends Framework {
         this.scan = new Scanner(System.in);
         this.idUser=1L;
         this.idRoom=1L;
+        this.idMensagem=1L;
     }
 
     @Override
@@ -61,7 +66,6 @@ public class AppTerminal extends Framework {
             System.out.println("1 - Entrar");
             System.out.println("2 - Turmas");
             System.out.println("3 - Mensagens");
-            System.out.println("4 - Avaliações");
             System.out.println("0 - Sair");
 
             int opcao = scan.nextInt();
@@ -78,9 +82,6 @@ public class AppTerminal extends Framework {
                     menuMensagens();
                     break;
 
-                case 4:
-                    menuAvaliacoes();
-                    break;
 
                 case 0:
                     rodando = false;
@@ -278,9 +279,12 @@ public class AppTerminal extends Framework {
         while(!voltar){
             System.out.println("\n=== " + turma.getNome() + " ===");
 
-            System.out.println("1 - Mensagens");
+            System.out.println("1 - Ver Mensagens");
             System.out.println("2 - Membros");
             System.out.println("3 - Matricular");
+            System.out.println("4 - Enviar Mensagem");
+            System.out.println("5 - Atribuir Nota");
+            System.out.println("6 - Checar Boletim");
             System.out.println("0 - Sair da Turma");
             int opcao = scan.nextInt();
 
@@ -297,6 +301,18 @@ public class AppTerminal extends Framework {
                     menuMatricular();
                     break;
 
+                case 4:
+                    menuPublicar();
+                    break;
+
+                case 5:
+                    menuAvaliacoesTurma();
+                    break;
+
+                case 6:
+                    menuNotas();
+                    break;
+
                 case 0:
                     sessao.setTurmaAtual(null);
                     voltar = true;
@@ -309,7 +325,13 @@ public class AppTerminal extends Framework {
         //Long turmaId = sessao.getTurmaAtual();
 
         for(Mensagem mensagem : mensagens.listarMensagensTurma(turmaId)){
-            System.out.println(mensagem.getTitulo());
+            if(mensagem instanceof Material){
+                System.out.println("[MATERIAL] " + mensagem.getTitulo());
+            }
+
+            if(mensagem instanceof Atividade){
+                System.out.println("[ATIVIDADE] " + mensagem.getTitulo());
+            }
         }
     }
 
@@ -344,6 +366,103 @@ public class AppTerminal extends Framework {
     }
 
     //
+    private void menuPublicar(){
+
+        boolean voltar = false;
+
+        while(!voltar){
+
+            System.out.println("\n=== PUBLICAR ===");
+
+            System.out.println("1 - Material");
+
+            System.out.println("2 - Atividade");
+
+            System.out.println("0 - Voltar");
+
+            int opcao = scan.nextInt();
+
+            switch(opcao){
+
+                case 1:
+                    publicarMaterial();
+                    break;
+
+                case 2:
+                    publicarAtividade();
+                    break;
+
+                case 0:
+                    voltar = true;
+                    break;
+            }
+        }
+    }
+
+    private void publicarMaterial(){
+
+        scan.nextLine();
+
+        System.out.print("Título: ");
+
+        String titulo = scan.nextLine();
+
+        System.out.print("Conteúdo: ");
+
+        String conteudo = scan.nextLine();
+
+        System.out.print("Arquivo: ");
+
+        String arquivo = scan.nextLine();
+
+        Material material =
+                new Material(
+                        idMensagem,
+                        titulo,
+                        conteudo,
+                        sessao.getUsuario(),
+                        sessao.getTurmaAtual(),
+                        arquivo);
+
+        mensagens.Enviar(material);
+
+        idMensagem++;
+
+        System.out.println("Material publicado!");
+    }
+
+    private void publicarAtividade(){
+
+        scan.nextLine();
+
+        System.out.print("Título: ");
+
+        String titulo = scan.nextLine();
+
+        System.out.print("Descrição: ");
+
+        String conteudo = scan.nextLine();
+
+        System.out.print("Prazo (AAAA-MM-DD): ");
+
+        LocalDate prazo = LocalDate.parse(scan.nextLine());
+
+        Atividade atividade =
+                new Atividade(
+                        idMensagem,
+                        titulo,
+                        conteudo,
+                        sessao.getUsuario(),
+                        sessao.getTurmaAtual(),
+                        prazo);
+
+        mensagens.Enviar(atividade);
+
+        idMensagem++;
+
+        System.out.println("Atividade criada!");
+    }
+
     private void menuMensagens(){
         if(!sessao.estaLogado()){
             System.out.println("Faça login primeiro!");
@@ -357,18 +476,83 @@ public class AppTerminal extends Framework {
 
     }
 
-    private void menuAvaliacoes(){
-        if(!sessao.estaLogado()){
-            System.out.println("Faça login primeiro!");
+    //Grupo da Avaliação
+    private void menuAvaliacoesTurma(){
+        //Somente professores podem acessar esse método
+        Usuario usuario = usuarios.buscarPorId(sessao.getUsuario());
+
+        if(!usuario.getTipo()
+                .equalsIgnoreCase("Professor")){
+
+            System.out.println("Somente professores podem criar turmas.");
             return;
         }
 
-        for(Avaliacao avaliacao :
-                avaliacoes.listarAvaliacoesAluno(sessao.getUsuario())){
-
-            System.out.println(avaliacao.getNota());
+        List<Mensagem> total = mensagens.listarMensagensTurma(sessao.getTurmaAtual());
+        List<Atividade> atividades= new ArrayList<>();
+        // Percorre a lista genérica filtrando com 'instanceof'
+        for (Mensagem msg : total) {
+            if (msg instanceof Atividade) {
+                atividades.add((Atividade) msg);
+            }
         }
 
+        if(atividades.isEmpty()){
+            System.out.println("Nenhuma atividade.");
+            return;
+        }
+
+        System.out.println("\n=== ATIVIDADES ===");
+        for(Atividade atividade : atividades){
+            System.out.println(atividade.getId() + " - " + atividade.getTitulo());
+        }
+
+        System.out.print("\nEscolha a atividade: ");
+        Long atividadeId = scan.nextLong();
+
+        menuNotasAtividade(atividadeId);
+    }
+
+    private void menuNotasAtividade(Long atividadeId){
+
+        List<Matricula> alunos = matriculas.listarParticipantes(sessao.getTurmaAtual());
+
+        for(Matricula matricula : alunos){
+
+            Usuario usuario = usuarios.buscarPorId(matricula.getUsuarioId());
+            if(usuario == null){
+                continue;
+            }
+            if(usuario.getTipo().equalsIgnoreCase("Professor")){
+                continue;
+            }
+
+            System.out.println("\nAluno: " + usuario.getNome());
+            System.out.print("Nota: ");
+            double nota = scan.nextDouble();
+
+            Avaliacao avaliacao = new Avaliacao(
+                            usuario.getId(),
+                            atividadeId,
+                            nota);
+
+            avaliacoes.registrarNota(avaliacao);
+        }
+
+        System.out.println("\nNotas registradas!");
+    }
+
+    private void menuNotas(){
+
+        List<Avaliacao> lista = avaliacoes.listarAvaliacoesAluno(sessao.getUsuario());
+
+        System.out.println("\n=== NOTAS ===");
+
+        for(Avaliacao avaliacao : lista){
+            System.out.println("Atividade " + avaliacao.getAtividadeId() + " -> " + avaliacao.getNota());
+        }
+
+        System.out.println("\nMédia Geral: " + avaliacoes.calcularMediaAluno(sessao.getUsuario()));
     }
 
 }

@@ -5,11 +5,8 @@ import UserService.*;
 
 public abstract class Framework {
     protected IUsuario usuarios;
-
     protected ITurma turmas;
-
     protected IMensagem mensagens;
-
     protected IAvaliacao avaliacoes;
 
     //Construtor de classe inicializa as variáveis
@@ -22,20 +19,18 @@ public abstract class Framework {
 
     //Template Method
     public final void iniciarAVA(){
+        carregarUsuarios(); //Indicar o uso do módulo
 
-        carregarUsuarios();
+        carregarTurmas(); //Indicar o uso do módulo
 
-        carregarTurmas();
+        carregarMensagens(); //Indicar o uso do módulo
 
-        carregarMensagens();
+        carregarAvaliacoes(); //Indicar o uso do módulo
 
-        carregarAvaliacoes();
-
-        executar();
-
+        executar(); //Hotspot para a Aplicação definir a execução dos módulos
     }
 
-    //Inversão de Controle??
+    protected abstract void executar();
 
     protected abstract void carregarUsuarios();
 
@@ -45,5 +40,4 @@ public abstract class Framework {
 
     protected abstract void carregarAvaliacoes();
 
-    protected abstract void executar();
 }

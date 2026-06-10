@@ -10,8 +10,7 @@ public class Avaliacao {
 
     private double nota;
 
-    public Avaliacao(Long id, Long usuarioId, Long atividadeId, double nota){
-        this.id = id;
+    public Avaliacao(Long usuarioId, Long atividadeId, double nota){
         this.usuarioId = usuarioId;
         this.atividadeId = atividadeId;
         this.nota = nota;
