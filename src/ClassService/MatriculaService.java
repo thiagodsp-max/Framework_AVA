@@ -55,4 +55,15 @@ public class MatriculaService {
         }
         return Filtro;
     }
+
+    public boolean estaMatriculado(Long usuarioId, Long turmaId){
+        for(Matricula m : matriculas){
+            if(m.getUsuarioId().equals(usuarioId)
+                    &&
+                    m.getTurmaId().equals(turmaId)){
+                return true;
+            }
+        }
+        return false;
+    }
 }

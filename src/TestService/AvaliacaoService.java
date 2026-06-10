@@ -42,31 +42,20 @@ public class AvaliacaoService implements IAvaliacao {
         return soma / quantidade;
     }
 
-    public double calcularMediaAluno(
-            Long usuarioId){
+    public double calcularMediaAluno(Long usuarioId){
 
         double soma = 0;
-
         int quantidade = 0;
+        for(Avaliacao avaliacao : listarAvaliacoes()){
 
-        for(Avaliacao avaliacao
-                : listarAvaliacoes()){
-
-            if(avaliacao
-                    .getUsuarioId()
-                    .equals(usuarioId)){
-
+            if(avaliacao.getUsuarioId().equals(usuarioId)){
                 soma += avaliacao.getNota();
-
                 quantidade++;
-
             }
         }
 
         if(quantidade == 0){
-
             return 0;
-
         }
 
         return soma / quantidade;

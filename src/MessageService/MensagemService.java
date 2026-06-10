@@ -11,6 +11,10 @@ public class MensagemService implements IMensagem {
         this.mensagens = new ArrayList<>();
     }
 
+    //public Mensagem escreverMensagem() {
+        //new
+    //}
+
     @Override
     public void Enviar(Mensagem mensagem){
         mensagens.add(mensagem);
@@ -27,7 +31,6 @@ public class MensagemService implements IMensagem {
         List<Mensagem> Filtro = new ArrayList<>();
         for (Mensagem mensagem : mensagens) {
             if (mensagem.getTurmaId() != null && mensagem.getTurmaId().equals(turmaId)) {
-                // 4. Se for igual, adiciona na lista de resultados
                 Filtro.add(mensagem);
             }
         }

@@ -10,4 +10,6 @@ public interface ITurma {
 
     Turma buscarTurma(Long id);
 
+    Turma criarTurma(Long id, String nome, String descricao);
+
 }

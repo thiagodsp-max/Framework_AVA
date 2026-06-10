@@ -17,6 +17,12 @@ public class TurmaService implements ITurma{
         salas=new ArrayList<>();
     }
 
+    public Turma criarTurma(Long id, String nome, String descricao){
+        Turma aula=new Turma(id,nome,descricao);
+        salas.add(aula);
+        return aula;
+    }
+
     public List<Turma> listarTurmas(){
         return salas;
     }

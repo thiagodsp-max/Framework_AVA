@@ -22,30 +22,19 @@ public class Cadastro {
         return novoUsuario;
     }
 
-    public Usuario login(
-            String email,
-            String senha){
+    public Usuario login(String email, String senha) {
 
-        for(Usuario usuario :
-                usuarioService.listarUsuarios()){
-
-            if(usuario.getEmail().equals(email)
-                    &&
-                    usuario.getSenha().equals(senha)){
-
-                return usuario;
+        if (usuarioService.buscarPorEmail(email) != null) {
+            if ((usuarioService.buscarPorEmail(email)).getSenha().equals(senha)) {
+                return usuarioService.buscarPorEmail(email);
             }
         }
-
         return null;
     }
 
-    public void logout(){
-
-        System.out.println(
-                "Usuário desconectado."
-        );
-
-    }
+    //public void logout(){
+        //System.out.println(
+                //"Usuário desconectado.");
+    //}
 
 }
