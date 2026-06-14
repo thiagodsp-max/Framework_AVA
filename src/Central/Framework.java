@@ -1,3 +1,5 @@
+package Central;
+
 import ClassService.*;
 import MessageService.*;
 import TestService.*;
@@ -39,5 +41,21 @@ public abstract class Framework {
     protected abstract void carregarMensagens();
 
     protected abstract void carregarAvaliacoes();
+
+    protected IUsuario getUsuarios(){
+        return usuarios;
+    }
+
+    protected ITurma getTurmas(){
+        return turmas;
+    }
+
+    protected IMensagem getMensagens(){
+        return mensagens;
+    }
+
+    protected IAvaliacao getAvaliacoes(){
+        return avaliacoes;
+    }
 
 }

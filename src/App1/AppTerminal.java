@@ -1,7 +1,11 @@
+package App1;
+
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
+
+import Central.Framework;
 import ClassService.*;
 import MessageService.*;
 import TestService.*;
@@ -148,7 +152,6 @@ public class AppTerminal extends Framework {
     }
 
     private void menuLogin(){
-
         scan.nextLine();
 
         System.out.print("Email: ");
@@ -231,10 +234,6 @@ public class AppTerminal extends Framework {
         if(turma != null){
             sessao.setTurmaAtual(turma.getId());
             System.out.println("Turma aberta: " + turma.getNome());
-        }
-
-        if(turma != null){
-            sessao.setTurmaAtual(turma.getId());
             menuSala(turma);
         }
 
@@ -242,6 +241,11 @@ public class AppTerminal extends Framework {
     private void menuCriarTurma(){
 
         Usuario usuario = usuarios.buscarPorId(sessao.getUsuario());
+
+        if(usuario == null){
+            System.out.println("Usuário inválido.");
+            return;
+        }
 
         if(!usuario.getTipo()
                 .equalsIgnoreCase("Professor")){
@@ -264,6 +268,10 @@ public class AppTerminal extends Framework {
 
     private void menuVerTurma(){
         Usuario usuario = usuarios.buscarPorId(sessao.getUsuario());
+        if(usuario == null){
+            System.out.println("Usuário inválido.");
+            return;
+        }
 
         for(Matricula matricula : matriculas.listarTurmasUsuario(usuario.getId())){
             Turma classe=turmas.buscarTurma(matricula.getTurmaId());
@@ -339,9 +347,9 @@ public class AppTerminal extends Framework {
         Long turmaId = sessao.getTurmaAtual();
         Long usuarioId = sessao.getUsuario();
 
-        if(!matriculas.estaMatriculado(turmaId,usuarioId)){
+        if(!matriculas.estaMatriculado(usuarioId,turmaId)){
             System.out.println("Você será matriculado nessa turma");
-            matriculas.matricular(turmaId,usuarioId);
+            matriculas.matricular(usuarioId,turmaId);
         }else {
             System.out.println("Você já faz parte desta turma!!");
         }
@@ -361,6 +369,10 @@ public class AppTerminal extends Framework {
             Usuario usuario = usuarios.buscarPorId(matricula.getUsuarioId());
             if(usuario != null){
                 System.out.println(usuario.getNome() + " (" + usuario.getTipo() + ")");
+            }
+            else{
+                System.out.println("Usuário inválido.");
+                return;
             }
         }
     }
@@ -480,11 +492,15 @@ public class AppTerminal extends Framework {
     private void menuAvaliacoesTurma(){
         //Somente professores podem acessar esse método
         Usuario usuario = usuarios.buscarPorId(sessao.getUsuario());
+        if(usuario == null){
+            System.out.println("Usuário inválido.");
+            return;
+        }
 
         if(!usuario.getTipo()
                 .equalsIgnoreCase("Professor")){
 
-            System.out.println("Somente professores podem criar turmas.");
+            System.out.println("Somente professores podem avaliar as Atividades de classe.");
             return;
         }
 

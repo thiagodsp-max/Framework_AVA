@@ -1,3 +1,8 @@
+package Central;
+
+import App1.AppTerminal;
+import App2.*;
+
 import ClassService.*;
 import MessageService.*;
 import TestService.*;
@@ -20,7 +25,7 @@ public class Main {
                 new AvaliacaoService();
 
         Framework ava =
-                new AppTerminal(
+                new AppVirtual(
                         usuarioService,
                         turmaService,
                         mensagemService,
